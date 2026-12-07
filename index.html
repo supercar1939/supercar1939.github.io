@@ -40,7 +40,7 @@
 <link rel="alternate" hreflang="en" href="https://huyanhtran.com/">
 <link rel="alternate" hreflang="vi" href="https://huyanhtran.com/vi/">
 <link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="styles.css?v=05c24598">
+<link rel="stylesheet" href="styles.css?v=e03cf64c">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -57,7 +57,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
-<link rel="modulepreload" href="main.js?v=05c24598">
+<link rel="modulepreload" href="main.js?v=e03cf64c">
 </head>
 <body>
 <a class="skip mono" href="#work">Skip to work</a>
@@ -205,39 +205,64 @@
     <div class="grid" id="work-grid"></div>
   </section>
 
-  <!-- GAME: No Noise Club web game -->
+  <!-- GAME: No Noise Club web game. A pinned stage: the capture opens from a framed card to full-bleed as you scroll, with a HUD
+       (scroll drives the speedo). Then a marquee, the facts, a horizontal feature reel and one big Play link. main.js drives it;
+       without JS or with reduced motion it is a plain stacked section. -->
   <section class="game" id="game" aria-labelledby="game-h">
-    <div class="sec-head sec-head-row">
-      <div>
-        <p class="label mono">[ Side project / web game ]</p>
-        <h2 id="game-h">No Noise Club,<br>the game</h2>
+    <div class="gx-pin">
+      <div class="gx-stage">
+        <div class="gx-frame">
+          <video id="game-video" muted loop playsinline preload="none" poster="assets/img/game/poster.webp" aria-label="Muted gameplay loop: a night drive, wheel and livery changes in the garage, and a car meet">
+            <source src="assets/img/game/loop.mp4" type="video/mp4">
+          </video>
+          <i class="gx-shade" aria-hidden="true"></i>
+        </div>
+        <div class="gx-hud" aria-hidden="true">
+          <span class="gx-c gx-c1"></span><span class="gx-c gx-c2"></span><span class="gx-c gx-c3"></span><span class="gx-c gx-c4"></span>
+          <p class="gx-rec mono"><b></b>Real in-game capture</p>
+          <p class="gx-geo mono">Saigon &middot; 10.776&deg; N 106.700&deg; E</p>
+          <div class="gx-speedo"><b class="gx-kmh">238</b><span class="mono">km/h</span><i class="gx-bar"><i></i></i></div>
+          <p class="gx-lap mono">Lap <b class="gx-time">00:00.000</b></p>
+        </div>
+        <div class="gx-head">
+          <p class="label mono">[ Side project / web game ]</p>
+          <h2 id="game-h" class="gx-title"><span class="gx-l1">No Noise</span> <span class="gx-l2">Club</span></h2>
+          <p class="gx-sub mono">The game, in the browser</p>
+          <a class="btn gx-play" href="https://nnc.huyanhtran.com/" target="_blank" rel="noopener">Play now</a>
+        </div>
+        <p class="gx-hint mono" aria-hidden="true">Scroll to throttle</p>
       </div>
-      <a class="btn game-play" href="https://nnc.huyanhtran.com/" target="_blank" rel="noopener">Play now</a>
     </div>
-    <div class="game-main">
-      <div class="game-media">
-        <video id="game-video" muted loop playsinline preload="none" poster="assets/img/game/poster.webp" aria-label="Muted gameplay loop: a night drive, wheel and livery changes in the garage, and a car meet">
-          <source src="assets/img/game/loop.mp4" type="video/mp4">
-        </video>
-        <p class="game-tag mono">Real in-game capture</p>
-      </div>
-      <div class="game-copy">
-        <p class="game-lede">An online car-meet and racing game that runs in the browser, set in Saigon at night. Build a car with NNC kits, wheels and liveries, then meet up and enter race events with other players. Designed and built by HAT, with AI-assisted coding.</p>
+
+    <div class="gx-marquee" aria-hidden="true"><div class="gx-track">
+      <span>Race events</span><span>Car meets</span><span>Build</span><span>Online</span><span>No install</span>
+      <span>Race events</span><span>Car meets</span><span>Build</span><span>Online</span><span>No install</span>
+    </div></div>
+
+    <div class="gx-intro">
+      <p class="game-lede">An online car-meet and racing game that runs in the browser, set in Saigon at night. Build a car with NNC kits, wheels and liveries, then meet up and enter race events with other players. Designed and built by HAT, with AI-assisted coding.</p>
+      <div class="gx-facts">
         <dl class="stats">
-          <div><dt>40<small>+</small></dt><dd class="mono">Cars to build</dd></div>
-          <div><dt>30<small>+</small></dt><dd class="mono">Race events</dd></div>
+          <div><dt><span data-count="40">40</span><small>+</small></dt><dd class="mono">Cars to build</dd></div>
+          <div><dt><span data-count="30">30</span><small>+</small></dt><dd class="mono">Race events</dd></div>
           <div><dt>0</dt><dd class="mono">Installs, open the link</dd></div>
         </dl>
         <p class="game-keys mono">WASD / arrows drive &middot; Space drift &middot; Shift nitro &middot; G garage &middot; touch buttons on phones</p>
-        <a class="link mono" href="https://nnc.huyanhtran.com/" target="_blank" rel="noopener">nnc.huyanhtran.com &nearr;</a>
       </div>
     </div>
-    <div class="game-feats">
-        <figure><img src="assets/img/game/f-build.webp" alt="Gold HAT Cyber aero-disc wheel on a car in the game garage" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 01</span><h3>Build</h3><p>Paint, wheels, liveries, stance, lights and underglow. Other players see every change.</p></figcaption></figure>
-        <figure><img src="assets/img/game/f-street.webp" alt="Modified VinFast in a night race event in the game" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 02</span><h3>Race</h3><p>Timed race events against other players, in a night Saigon built from OpenStreetMap data.</p></figcaption></figure>
-        <figure><img src="assets/img/game/f-meet.webp" alt="Modified cars parked at a night car meet in the game" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 03</span><h3>Meet</h3><p>Car meets where built cars park up, show their kits and roll out together.</p></figcaption></figure>
-        <figure><img src="assets/img/game/f-online.webp" alt="Aerial view of the NNC meet lot with parked cars at night" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 04</span><h3>Online</h3><p>Shared rooms with chat, crews and races timed by the server.</p></figcaption></figure>
+
+    <div class="gx-reel">
+      <div class="gx-reel-stage">
+        <div class="gx-rail">
+        <figure><div class="gx-img"><img src="assets/img/game/f-build.webp" alt="Gold HAT Cyber aero-disc wheel on a car in the game garage" loading="lazy" width="1280" height="720"></div><figcaption><span class="gx-n">01</span><h3>Build</h3><p>Paint, wheels, liveries, stance, lights and underglow. Other players see every change.</p></figcaption></figure>
+        <figure><div class="gx-img"><img src="assets/img/game/f-street.webp" alt="Modified VinFast in a night race event in the game" loading="lazy" width="1280" height="720"></div><figcaption><span class="gx-n">02</span><h3>Race</h3><p>Timed race events against other players, in a night Saigon built from OpenStreetMap data.</p></figcaption></figure>
+        <figure><div class="gx-img"><img src="assets/img/game/f-meet.webp" alt="Modified cars parked at a night car meet in the game" loading="lazy" width="1280" height="720"></div><figcaption><span class="gx-n">03</span><h3>Meet</h3><p>Car meets where built cars park up, show their kits and roll out together.</p></figcaption></figure>
+        <figure><div class="gx-img"><img src="assets/img/game/f-online.webp" alt="Aerial view of the NNC meet lot with parked cars at night" loading="lazy" width="1280" height="720"></div><figcaption><span class="gx-n">04</span><h3>Online</h3><p>Shared rooms with chat, crews and races timed by the server.</p></figcaption></figure>
+        </div>
+        <p class="gx-count mono" aria-hidden="true"><b class="gx-at">01</b> / 04</p>
+      </div>
     </div>
+
     <div class="game-behind">
       <p class="label mono">Behind the scene</p>
       <dl>
@@ -247,6 +272,11 @@
           <div><dt class="mono">Phones</dt><dd>Quality presets, dynamic resolution and touch controls keep it running on phones and older PCs.</dd></div>
       </dl>
     </div>
+
+    <a class="gx-cta" href="https://nnc.huyanhtran.com/" target="_blank" rel="noopener">
+      <span class="gx-cta-big">Play now</span>
+      <span class="gx-cta-row mono"><span>nnc.huyanhtran.com</span><span>Opens in the browser, no install &nearr;</span></span>
+    </a>
   </section>
 
   <!-- STUDIO: what HAT does and how -->
@@ -381,7 +411,7 @@
   </footer>
 </main>
 
-<script type="module" src="main.js?v=05c24598"></script>
+<script type="module" src="main.js?v=e03cf64c"></script>
 <script>
   setTimeout(function () {
     var l = document.getElementById("loader");
@@ -423,6 +453,6 @@
     };
   });
 </script>
-<script src="reveal.js?v=05c24598" defer></script>
+<script src="reveal.js?v=e03cf64c" defer></script>
 </body>
 </html>

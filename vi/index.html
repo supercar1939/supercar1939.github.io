@@ -40,7 +40,7 @@
 <link rel="alternate" hreflang="en" href="https://huyanhtran.com/">
 <link rel="alternate" hreflang="vi" href="https://huyanhtran.com/vi/">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="../styles.css?v=05c24598">
+<link rel="stylesheet" href="../styles.css?v=e03cf64c">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -57,7 +57,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
-<link rel="modulepreload" href="../main.js?v=05c24598">
+<link rel="modulepreload" href="../main.js?v=e03cf64c">
 </head>
 <body>
 <a class="skip mono" href="#work">Xem dự án ngay</a>
@@ -205,39 +205,64 @@
     <div class="grid" id="work-grid"></div>
   </section>
 
-  <!-- GAME: No Noise Club web game -->
+  <!-- GAME: No Noise Club web game. A pinned stage: the capture opens from a framed card to full-bleed as you scroll, with a HUD
+       (scroll drives the speedo). Then a marquee, the facts, a horizontal feature reel and one big Play link. main.js drives it;
+       without JS or with reduced motion it is a plain stacked section. -->
   <section class="game" id="game" aria-labelledby="game-h">
-    <div class="sec-head sec-head-row">
-      <div>
-        <p class="label mono">[ Dự án riêng / game web ]</p>
-        <h2 id="game-h">No Noise Club,<br>bản game</h2>
+    <div class="gx-pin">
+      <div class="gx-stage">
+        <div class="gx-frame">
+          <video id="game-video" muted loop playsinline preload="none" poster="../assets/img/game/poster.webp" aria-label="Đoạn gameplay không tiếng: chạy đêm, thay mâm và tem trong garage, và car meet">
+            <source src="../assets/img/game/loop.mp4" type="video/mp4">
+          </video>
+          <i class="gx-shade" aria-hidden="true"></i>
+        </div>
+        <div class="gx-hud" aria-hidden="true">
+          <span class="gx-c gx-c1"></span><span class="gx-c gx-c2"></span><span class="gx-c gx-c3"></span><span class="gx-c gx-c4"></span>
+          <p class="gx-rec mono"><b></b>Quay thật trong game</p>
+          <p class="gx-geo mono">Sài Gòn &middot; 10.776&deg; N 106.700&deg; E</p>
+          <div class="gx-speedo"><b class="gx-kmh">238</b><span class="mono">km/h</span><i class="gx-bar"><i></i></i></div>
+          <p class="gx-lap mono">Vòng <b class="gx-time">00:00.000</b></p>
+        </div>
+        <div class="gx-head">
+          <p class="label mono">[ Dự án riêng / game web ]</p>
+          <h2 id="game-h" class="gx-title"><span class="gx-l1">No Noise</span> <span class="gx-l2">Club</span></h2>
+          <p class="gx-sub mono">Bản game, chơi trên trình duyệt</p>
+          <a class="btn gx-play" href="https://nnc.huyanhtran.com/" target="_blank" rel="noopener">Chơi ngay</a>
+        </div>
+        <p class="gx-hint mono" aria-hidden="true">Cuộn để tăng ga</p>
       </div>
-      <a class="btn game-play" href="https://nnc.huyanhtran.com/" target="_blank" rel="noopener">Chơi ngay</a>
     </div>
-    <div class="game-main">
-      <div class="game-media">
-        <video id="game-video" muted loop playsinline preload="none" poster="../assets/img/game/poster.webp" aria-label="Đoạn gameplay không tiếng: chạy đêm, thay mâm và tem trong garage, và car meet">
-          <source src="../assets/img/game/loop.mp4" type="video/mp4">
-        </video>
-        <p class="game-tag mono">Quay thật trong game</p>
-      </div>
-      <div class="game-copy">
-        <p class="game-lede">Game car meet và đua giải online chạy trên trình duyệt, lấy bối cảnh Sài Gòn về đêm. Độ xe với kit NNC, mâm và tem, rồi hẹn nhau ra bãi và đua giải cùng người chơi khác. HAT thiết kế và làm, có AI hỗ trợ viết code.</p>
+
+    <div class="gx-marquee" aria-hidden="true"><div class="gx-track">
+      <span>Giải đua</span><span>Car meet</span><span>Độ xe</span><span>Online</span><span>Không cần cài</span>
+      <span>Giải đua</span><span>Car meet</span><span>Độ xe</span><span>Online</span><span>Không cần cài</span>
+    </div></div>
+
+    <div class="gx-intro">
+      <p class="game-lede">Game car meet và đua giải online chạy trên trình duyệt, lấy bối cảnh Sài Gòn về đêm. Độ xe với kit NNC, mâm và tem, rồi hẹn nhau ra bãi và đua giải cùng người chơi khác. HAT thiết kế và làm, có AI hỗ trợ viết code.</p>
+      <div class="gx-facts">
         <dl class="stats">
-          <div><dt>40<small>+</small></dt><dd class="mono">Xe để độ</dd></div>
-          <div><dt>30<small>+</small></dt><dd class="mono">Giải đua</dd></div>
+          <div><dt><span data-count="40">40</span><small>+</small></dt><dd class="mono">Xe để độ</dd></div>
+          <div><dt><span data-count="30">30</span><small>+</small></dt><dd class="mono">Giải đua</dd></div>
           <div><dt>0</dt><dd class="mono">Cài đặt, mở link là chạy</dd></div>
         </dl>
         <p class="game-keys mono">WASD / phím mũi tên lái &middot; Space drift &middot; Shift nitro &middot; G garage &middot; điện thoại có nút cảm ứng</p>
-        <a class="link mono" href="https://nnc.huyanhtran.com/" target="_blank" rel="noopener">nnc.huyanhtran.com &nearr;</a>
       </div>
     </div>
-    <div class="game-feats">
-        <figure><img src="../assets/img/game/f-build.webp" alt="Mâm aero-disc HAT Cyber vàng trên xe trong garage của game" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 01</span><h3>Độ xe</h3><p>Sơn, mâm, tem, độ cao gầm, đèn và đèn gầm. Người chơi khác thấy hết.</p></figcaption></figure>
-        <figure><img src="../assets/img/game/f-street.webp" alt="Xe VinFast độ trong một giải đua đêm trong game" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 02</span><h3>Đua giải</h3><p>Đua giải có bấm giờ cùng người chơi khác, trong Sài Gòn về đêm dựng từ dữ liệu OpenStreetMap.</p></figcaption></figure>
-        <figure><img src="../assets/img/game/f-meet.webp" alt="Xe độ đậu ở bãi car meet ban đêm trong game" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 03</span><h3>Car meet</h3><p>Bãi car meet: xe độ đậu lại, khoe kit rồi cùng nhau lăn bánh.</p></figcaption></figure>
-        <figure><img src="../assets/img/game/f-online.webp" alt="Bãi car meet NNC nhìn từ trên cao ban đêm" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 04</span><h3>Online</h3><p>Phòng chơi chung có chat, crew và giải đua do máy chủ bấm giờ.</p></figcaption></figure>
+
+    <div class="gx-reel">
+      <div class="gx-reel-stage">
+        <div class="gx-rail">
+        <figure><div class="gx-img"><img src="../assets/img/game/f-build.webp" alt="Mâm aero-disc HAT Cyber vàng trên xe trong garage của game" loading="lazy" width="1280" height="720"></div><figcaption><span class="gx-n">01</span><h3>Độ xe</h3><p>Sơn, mâm, tem, độ cao gầm, đèn và đèn gầm. Người chơi khác thấy hết.</p></figcaption></figure>
+        <figure><div class="gx-img"><img src="../assets/img/game/f-street.webp" alt="Xe VinFast độ trong một giải đua đêm trong game" loading="lazy" width="1280" height="720"></div><figcaption><span class="gx-n">02</span><h3>Đua giải</h3><p>Đua giải có bấm giờ cùng người chơi khác, trong Sài Gòn về đêm dựng từ dữ liệu OpenStreetMap.</p></figcaption></figure>
+        <figure><div class="gx-img"><img src="../assets/img/game/f-meet.webp" alt="Xe độ đậu ở bãi car meet ban đêm trong game" loading="lazy" width="1280" height="720"></div><figcaption><span class="gx-n">03</span><h3>Car meet</h3><p>Bãi car meet: xe độ đậu lại, khoe kit rồi cùng nhau lăn bánh.</p></figcaption></figure>
+        <figure><div class="gx-img"><img src="../assets/img/game/f-online.webp" alt="Bãi car meet NNC nhìn từ trên cao ban đêm" loading="lazy" width="1280" height="720"></div><figcaption><span class="gx-n">04</span><h3>Online</h3><p>Phòng chơi chung có chat, crew và giải đua do máy chủ bấm giờ.</p></figcaption></figure>
+        </div>
+        <p class="gx-count mono" aria-hidden="true"><b class="gx-at">01</b> / 04</p>
+      </div>
     </div>
+
     <div class="game-behind">
       <p class="label mono">Hậu trường</p>
       <dl>
@@ -247,6 +272,11 @@
           <div><dt class="mono">Điện thoại</dt><dd>Mức đồ họa, độ phân giải tự điều chỉnh và nút cảm ứng giúp game chạy được trên điện thoại và máy yếu.</dd></div>
       </dl>
     </div>
+
+    <a class="gx-cta" href="https://nnc.huyanhtran.com/" target="_blank" rel="noopener">
+      <span class="gx-cta-big">Chơi ngay</span>
+      <span class="gx-cta-row mono"><span>nnc.huyanhtran.com</span><span>Mở trên trình duyệt, không cần cài &nearr;</span></span>
+    </a>
   </section>
 
   <!-- STUDIO: what HAT does and how -->
@@ -381,7 +411,7 @@
   </footer>
 </main>
 
-<script type="module" src="../main.js?v=05c24598"></script>
+<script type="module" src="../main.js?v=e03cf64c"></script>
 <script>
   setTimeout(function () {
     var l = document.getElementById("loader");
@@ -423,6 +453,6 @@
     };
   });
 </script>
-<script src="../reveal.js?v=05c24598" defer></script>
+<script src="../reveal.js?v=e03cf64c" defer></script>
 </body>
 </html>
