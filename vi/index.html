@@ -40,7 +40,7 @@
 <link rel="alternate" hreflang="en" href="https://huyanhtran.com/">
 <link rel="alternate" hreflang="vi" href="https://huyanhtran.com/vi/">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="../styles.css?v=834f0402">
+<link rel="stylesheet" href="../styles.css?v=05c24598">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -57,7 +57,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
-<link rel="modulepreload" href="../main.js?v=834f0402">
+<link rel="modulepreload" href="../main.js?v=05c24598">
 </head>
 <body>
 <a class="skip mono" href="#work">Xem dự án ngay</a>
@@ -75,6 +75,7 @@
   <nav class="nav-links mono" aria-label="Menu chính">
     <a href="#build">VF7</a>
     <a href="#work">Dự án</a>
+    <a href="#game">Game</a>
     <a href="#studio">Studio</a>
     <a href="#instagram">Instagram</a>
     <a href="about.html">Giới thiệu</a>
@@ -204,6 +205,50 @@
     <div class="grid" id="work-grid"></div>
   </section>
 
+  <!-- GAME: No Noise Club web game -->
+  <section class="game" id="game" aria-labelledby="game-h">
+    <div class="sec-head sec-head-row">
+      <div>
+        <p class="label mono">[ Side project / web game ]</p>
+        <h2 id="game-h">No Noise Club,<br>the game</h2>
+      </div>
+      <a class="btn game-play" href="https://nnc.huyanhtran.com/" target="_blank" rel="noopener">Play now</a>
+    </div>
+    <div class="game-main">
+      <div class="game-media">
+        <video id="game-video" muted loop playsinline preload="none" poster="assets/img/game/poster.webp" aria-label="Muted gameplay loop: a street drive at night, wheel and livery changes in the garage, and a car meet">
+          <source src="../assets/img/game/loop.mp4" type="video/mp4">
+        </video>
+        <p class="game-tag mono">Real in-game capture</p>
+      </div>
+      <div class="game-copy">
+        <p class="game-lede">An online car-meet and street-racing game that runs in the browser, set at night on Saigon&rsquo;s streets. Build a car with NNC kits, wheels and liveries, then meet up and race with other players. Designed and built by HAT, with AI-assisted coding.</p>
+        <dl class="stats">
+          <div><dt>40<small>+</small></dt><dd class="mono">Cars to build</dd></div>
+          <div><dt>30<small>+</small></dt><dd class="mono">Race routes</dd></div>
+          <div><dt>0</dt><dd class="mono">Installs, open the link</dd></div>
+        </dl>
+        <p class="game-keys mono">WASD / arrows drive &middot; Space drift &middot; Shift nitro &middot; G garage &middot; touch buttons on phones</p>
+        <a class="link mono" href="https://nnc.huyanhtran.com/" target="_blank" rel="noopener">nnc.huyanhtran.com &nearr;</a>
+      </div>
+    </div>
+    <div class="game-feats">
+        <figure><img src="../assets/img/game/f-build.webp" alt="Gold HAT Cyber aero-disc wheel on a car in the game garage" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 01</span><h3>Build</h3><p>Paint, wheels, liveries, stance, lights and underglow. Other players see every change.</p></figcaption></figure>
+        <figure><img src="../assets/img/game/f-street.webp" alt="Modified VinFast racing at night down a Saigon street in the game" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 02</span><h3>Drive</h3><p>Night streets of Saigon built from OpenStreetMap, with races on real routes.</p></figcaption></figure>
+        <figure><img src="../assets/img/game/f-meet.webp" alt="Modified cars parked at a night car meet in the game" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 03</span><h3>Meet</h3><p>Car meets where built cars park up, show their kits and roll out together.</p></figcaption></figure>
+        <figure><img src="../assets/img/game/f-online.webp" alt="Aerial view of the NNC meet lot with parked cars at night" loading="lazy" width="1280" height="720"><figcaption><span class="mono">/ 04</span><h3>Online</h3><p>Shared rooms with chat, crews and races timed by the server.</p></figcaption></figure>
+    </div>
+    <div class="game-behind">
+      <p class="label mono">Behind the scene</p>
+      <dl>
+          <div><dt class="mono">Role</dt><dd>Game design, car and kit design, 3D, liveries, UI and code, with AI-assisted coding.</dd></div>
+          <div><dt class="mono">Stack</dt><dd>three.js in the browser, a Node WebSocket server, Blender for cars and landmarks.</dd></div>
+          <div><dt class="mono">City</dt><dd>Roads, river and landmarks from OpenStreetMap data; District 1 from a CC BY 4.0 city model.</dd></div>
+          <div><dt class="mono">Phones</dt><dd>Quality presets, dynamic resolution and touch controls keep it running on phones and older PCs.</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <!-- STUDIO: what HAT does and how -->
   <section class="studio" id="studio" aria-labelledby="studio-h">
     <div class="statement">
@@ -325,7 +370,7 @@
 
   <footer class="foot">
     <nav class="foot-links mono" aria-label="Chân trang">
-      <a href="#build">VF7</a><a href="#work">Dự án</a><a href="#studio">Studio</a><a href="#instagram">Instagram</a><a href="about.html">Giới thiệu</a><a href="#top">Về đầu trang &uarr;</a>
+      <a href="#build">VF7</a><a href="#work">Dự án</a><a href="#game">Game</a><a href="#studio">Studio</a><a href="#instagram">Instagram</a><a href="about.html">Giới thiệu</a><a href="#top">Về đầu trang &uarr;</a>
     </nav>
     <span class="logo-mask foot-logo" role="img" aria-label="HAT"></span>
     <div class="foot-meta mono">
@@ -336,7 +381,7 @@
   </footer>
 </main>
 
-<script type="module" src="../main.js?v=834f0402"></script>
+<script type="module" src="../main.js?v=05c24598"></script>
 <script>
   setTimeout(function () {
     var l = document.getElementById("loader");
@@ -378,6 +423,6 @@
     };
   });
 </script>
-<script src="../reveal.js?v=834f0402" defer></script>
+<script src="../reveal.js?v=05c24598" defer></script>
 </body>
 </html>
